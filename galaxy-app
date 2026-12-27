@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>یاریگا</title>
+<meta name="claude:search" content="Galaxy App is a Kurdish right-to-left game store directory with a 3D starfield and space styling. Visitors search and filter games, save favourites and open Play Store or App Store links.">
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#efeaff;--fg:#1b1148;--card:#fff;--p:#7b2ff7;--b:#1e90ff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f0a2e;--fg:#f0edff;--card:#1d1550;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f0a2e;--fg:#f0edff;--card:#1d1550;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;font-family:Vazirmatn,Tahoma,sans-serif;background:var(--bg);color:var(--fg)}
+main{max-width:960px;margin:auto;padding:16px}
+header{display:flex;gap:12px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:2rem;font-weight:900}
+input{font:inherit;padding:10px 18px;border-radius:30px;border:2px solid var(--p);background:var(--card);color:var(--fg);flex:1;min-width:180px;max-width:360px}
+.tilt{transform-style:preserve-3d;transition:transform .2s;transform:perspective(800px) rotateX(var(--x,0deg)) rotateY(var(--y,0deg))}
+.hero{margin:22px 0;padding:28px;border-radius:28px;color:#fff;background:linear-gradient(120deg,var(--p),var(--b));box-shadow:0 14px 0 #3b1591,0 26px 36px #3b159166;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.hero h2{margin:0;font-size:1.7rem;transform:translateZ(40px)}
+.big{font-size:5rem;transform:translateZ(70px);filter:drop-shadow(0 14px 8px #0006)}
+nav{display:flex;gap:10px;overflow-x:auto;padding:14px 0}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:16px;padding:9px 20px;color:#fff;background:linear-gradient(120deg,var(--p),var(--b));box-shadow:0 5px 0 #3b1591;white-space:nowrap}
+button:active{transform:translateY(4px);box-shadow:0 1px 0 #3b1591}
+button:focus-visible,input:focus-visible{outline:3px solid #35c8ff;outline-offset:2px}
+nav button[aria-pressed="false"]{background:var(--card);color:var(--fg)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:24px 16px}
+.card{background:var(--card);border-radius:22px;padding:14px;text-align:center;box-shadow:0 8px 0 #7b2ff766,0 16px 24px #1b114833}
+.icon{font-size:3.5rem;border-radius:22px;aspect-ratio:1;display:grid;place-items:center;transform:translateZ(45px);box-shadow:inset 0 -8px 0 #0003,0 10px 16px #0004}
+.card h3{margin:14px 0 2px;font-size:1.05rem;transform:translateZ(25px)}
+.card p{margin:0 0 12px;font-size:.85rem;opacity:.75}
+.card button{width:100%}
+#msg{position:fixed;bottom:0;inset-inline:0;padding:14px 14px calc(14px + env(safe-area-inset-bottom,0px));text-align:center;background:var(--p);color:#fff}
+@media(prefers-reduced-motion:reduce){.tilt{transform:none;transition:none}}
+/* liquid glass */
+body{min-height:100vh;background:radial-gradient(circle at 10% 15%,#a855f7aa,transparent 40%),radial-gradient(circle at 90% 35%,#1e90ffaa,transparent 42%),radial-gradient(circle at 30% 85%,#22d3ee88,transparent 40%),var(--bg);background-attachment:fixed}
+.hero,.card{position:relative;background:none;box-shadow:none}
+.hero::before,.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;transform:translateZ(-1px);z-index:-1;background:linear-gradient(135deg,#ffffff55,color-mix(in srgb,var(--card) 30%,transparent) 40%,#ffffff18);-webkit-backdrop-filter:blur(18px) saturate(180%);backdrop-filter:blur(18px) saturate(180%);border:1px solid #ffffff77;box-shadow:inset 0 2px 1px #ffffffaa,inset 0 -10px 24px #7b2ff733,0 18px 34px #1b114840}
+.hero::before{background:linear-gradient(125deg,#7b2ff7cc,#1e90ff99 70%,#ffffff44)}
+input,button,nav button[aria-pressed="false"],#msg{border:1px solid #ffffff88;-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 2px 1px #ffffff88,0 6px 16px #3b159140}
+input,nav button[aria-pressed="false"]{background:color-mix(in srgb,var(--card) 45%,transparent)}
+button{border-radius:30px;background:linear-gradient(180deg,#9b5cffdd,#1e90ffcc)}
+button:active{transform:scale(.94)}
+.icon{position:relative;border-radius:28%;box-shadow:inset 0 2px 2px #fff9,0 12px 20px #0004}
+.icon::after{content:"";position:absolute;inset:4px 8px 52%;border-radius:40px;background:linear-gradient(#ffffff77,#ffffff08)}
+#msg{background:#7b2ff7cc}
+.card a{display:block;margin-top:8px;padding:7px;border-radius:30px;color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;background:linear-gradient(180deg,#9b5cffdd,#1e90ffcc);border:1px solid #ffffff88}
+.card a+a{background:linear-gradient(180deg,#1e90ffdd,#5b3df5cc)}
+.card h3{overflow-wrap:anywhere}
+.icon b{font-size:2.6rem;font-weight:900;color:#fff;text-shadow:0 4px 8px #0006;direction:ltr}
+.icon small{position:absolute;bottom:6px;right:8px;font-size:1.3rem}
+.card{cursor:pointer}
+dialog{width:min(340px,90vw);border:1px solid #ffffff88;border-radius:30px;padding:22px;text-align:center;color:var(--fg);background:color-mix(in srgb,var(--card) 72%,transparent);-webkit-backdrop-filter:blur(24px) saturate(180%);backdrop-filter:blur(24px) saturate(180%);box-shadow:inset 0 2px 1px #ffffffaa,0 24px 50px #0006}
+dialog::backdrop{background:#0f0a2e99}
+dialog .icon{width:120px;margin:0 auto}
+dialog a{display:block;margin:8px 0;padding:10px;border-radius:30px;color:#fff;font-weight:700;text-decoration:none;background:linear-gradient(120deg,#7b2ff7,#1e90ff)}
+/* store */
+body{background:var(--bg)}
+.hero{min-height:220px;border-radius:22px;background:linear-gradient(150deg,#7b2ff7,#1e90ff)}
+.hero::before{display:none}
+.tilt{transform:none}
+#grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 20px}
+#grid.rows{display:block}
+.head{display:flex;justify-content:space-between;align-items:center;margin-top:26px}
+.head h2{margin:0;font-size:1.35rem}
+.head button{background:none;box-shadow:none;border:0;color:var(--b);padding:4px}
+.row{display:grid;grid-auto-flow:column;grid-template-rows:repeat(3,auto);grid-auto-columns:min(92%,360px);column-gap:18px;overflow-x:auto;scroll-snap-type:x mandatory}
+.card{display:grid;grid-template-columns:64px minmax(0,1fr) 92px;grid-template-areas:"i n p" "i t a";column-gap:12px;align-items:center;text-align:start;padding:12px 0;border-radius:0;border-bottom:1px solid #7b2ff744;scroll-snap-align:start}
+.card::before{display:none}
+.card .icon{grid-area:i;width:64px;border-radius:23%}
+.card .icon b{font-size:1.4rem}
+.card .icon small{font-size:.8rem;bottom:2px;right:3px}
+.card h3{grid-area:n;margin:0;align-self:end;font-size:1rem}
+.card p{grid-area:t;margin:0;align-self:start}
+.card a{grid-area:p;margin:2px 0;padding:4px;font-size:.75rem;text-align:center;background:color-mix(in srgb,#7b2ff7 16%,transparent);color:var(--fg);border:0}
+.card a+a{grid-area:a;background:color-mix(in srgb,#1e90ff 20%,transparent)}
+.card .fav{position:absolute;top:4px;right:-4px;z-index:2;padding:0 5px;background:var(--card);box-shadow:0 2px 6px #0005;border:0;font-size:.85rem;color:var(--fg)}
+#theme{padding:8px 14px}
+.hero button{background:#fff;color:#4b1fb8;box-shadow:none}
+/* galaxy */
+:root:root:root{--bg:#07041c;--fg:#f3f0ff;--card:#1c1452;color-scheme:dark}
+html{background:radial-gradient(ellipse at 15% 10%,#4c1d9599,transparent 55%),radial-gradient(ellipse at 90% 55%,#0b4fb399,transparent 55%),radial-gradient(ellipse at 30% 100%,#7b2ff766,transparent 50%),#07041c;background-attachment:fixed}
+body{background:none}
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+#theme{display:none}
+h1{display:flex;align-items:center;gap:10px;text-shadow:0 0 18px #a855f7}
+.orb{width:34px;height:34px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,#7dd3fc 18%,#7b2ff7 55%,#1a0b52);box-shadow:0 0 22px #7b2ff7}
+.tilt{transform:perspective(800px) rotateX(var(--x,0deg)) rotateY(var(--y,0deg))}
+.hero{background:linear-gradient(135deg,#2e1065,#1d4ed8 65%,#0e7490);box-shadow:0 0 40px #7b2ff788,inset 0 1px 0 #fff6}
+.hero .big{flex:none;position:relative;font-size:0;width:105px;height:105px;margin:14px;border-radius:50%;filter:none;background:radial-gradient(circle at 30% 28%,#fde6ff,#c084fc 25%,#6d28d9 60%,#1e0a4d);box-shadow:0 0 45px #c084fcaa;animation:float 5s ease-in-out infinite}
+.hero .big::after{content:"";position:absolute;inset:36px -28px;border-radius:50%;border:5px solid #7dd3fccc;border-top-color:transparent;transform:rotate(-18deg)}
+@keyframes float{50%{translate:0 -12px}}
+.head h2{text-shadow:0 0 14px #38bdf8}
+.row{row-gap:12px;padding:14px 4px 22px}
+#grid:not(.rows){gap:12px}
+.card{padding:12px;border-radius:22px;border:1px solid #a78bfa55;background:linear-gradient(135deg,#ffffff1c,#7b2ff722 60%,#1e90ff1c);box-shadow:inset 0 1px 0 #ffffff44,0 6px 14px #0007}
+.card:hover,.card:focus-visible{border-color:#7dd3fc;box-shadow:0 0 22px #7b2ff7aa}
+.card .icon{transform:translateZ(30px);box-shadow:inset 0 3px 3px #fff8,inset 0 -6px 8px #0005,0 8px 16px #0008}
+.card a{background:#7b2ff755}
+.card a+a{background:#1e90ff55}
+@media(prefers-reduced-motion:reduce){.tilt{transform:none}.hero .big{animation:none}}
+/* button animations */
+button,.card a,dialog a{position:relative;overflow:hidden;transition:translate .25s,scale .25s cubic-bezier(.3,2.5,.5,1),box-shadow .25s}
+button:not(.fav):not(.head button),dialog a,.card a{background-size:220% 100%;animation:flow 4s ease-in-out infinite alternate}
+nav button[aria-pressed="true"],#more,.hero button,dialog a,dialog button{background-image:linear-gradient(110deg,#7b2ff7,#1e90ff,#22d3ee,#c026d3)}
+.hero button{color:#fff}
+button::after,.card a::after,dialog a::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,#ffffffaa,transparent);animation:shine 3.5s infinite;pointer-events:none}
+button:hover,.card a:hover,dialog a:hover{translate:0 -3px;box-shadow:0 0 20px #a855f7}
+button:active,.card a:active,dialog a:active{scale:.88;box-shadow:0 0 30px #38bdf8}
+.card .fav{position:absolute;overflow:visible}
+.card .fav::after{display:none}
+.card .fav[aria-pressed="true"]{animation:beat .9s 2}
+@keyframes flow{to{background-position:100% 0}}
+@keyframes shine{0%,60%{left:-60%}100%{left:140%}}
+@keyframes beat{30%{scale:1.5}60%{scale:.9}}
+@media(prefers-reduced-motion:reduce){button,.card a,dialog a,button::after,.card a::after,dialog a::after{animation:none!important;transition:none}button::after,.card a::after,dialog a::after{display:none}}
+nav button{flex:0 0 auto;min-width:max-content;padding:9px 22px}
+.head button{flex:none}
+#alien{position:fixed;left:-22px;top:calc(env(safe-area-inset-top,0px) + 90px);width:96px;z-index:5;pointer-events:none;rotate:20deg;filter:drop-shadow(0 0 14px #22d3ee99);animation:peek 4s ease-in-out infinite}
+#head{transform-origin:50px 90px;transition:rotate .2s}
+@keyframes peek{50%{translate:8px 0}}
+@media(prefers-reduced-motion:reduce){#alien{animation:none}}
+#alien{pointer-events:auto;touch-action:none;cursor:grab;user-select:none;filter:drop-shadow(0 10px 8px #0009) drop-shadow(0 0 16px #22d3ee88)}
+#alien.moved{rotate:0deg}
+#alien.drag{cursor:grabbing;scale:1.15;animation:none}
+#hello{position:fixed;z-index:6;max-width:210px;padding:10px 14px;border-radius:18px;background:#fff;color:#2e1065;font-weight:700;box-shadow:0 0 22px #a855f7;pointer-events:none;animation:pop .5s cubic-bezier(.3,2,.5,1)}
+@keyframes pop{from{scale:0}}
+@media(prefers-reduced-motion:reduce){#hello{animation:none}}
+.stars{display:flex;justify-content:center;direction:ltr;margin:8px}
+.stars button{background:none;border:0;box-shadow:none;animation:none;padding:2px 6px;font-size:1.8rem;color:#fbbf24}
+#ttt{display:grid;grid-template-columns:repeat(3,76px);gap:10px;justify-content:center;direction:ltr;margin:14px}
+#ttt button{height:76px;padding:0;font-size:2.2rem;border-radius:18px}
+#play{display:block;margin:14px auto;font-size:1.1rem}
+#ttt button.won{background:#f59e0b;scale:1.08}
+select{font:inherit;padding:6px 14px;border-radius:20px;background:var(--card);color:var(--fg)}
+#dress{display:block;margin:0 auto 14px}
+#closet button{margin:6px}
+/* speed: no blur, no looping effects on hundreds of buttons */
+*,*::before,*::after,dialog::backdrop{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+button,.card a,dialog a{animation:none!important;transition:scale .15s!important}
+button::after,.card a::after,dialog a::after{display:none!important}
+html,body{background-attachment:scroll!important}
+dialog{background:var(--card)}
+.card,.card .icon{transform:none!important;box-shadow:none!important}
+#grid>section{content-visibility:auto;contain-intrinsic-size:auto 340px}
+#alien{filter:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><h1><span class="orb"></span><bdi>Galaxy App</bdi></h1><input id="q" type="search" placeholder="بەدوای یاریدا بگەڕێ" aria-label="گەڕان"></header>
+<section class="hero tilt"><div><h2>یاری دڵخوازت دابگرە</h2><p>خێرا و ئاسان، هەمووی لە یەک شوێندا</p></div><div class="big">🚀</div></section>
+<nav id="cats"></nav>
+<p id="count"></p>
+<div id="grid"></div>
+<p style="text-align:center"><button id="more">یاری زیاتر</button></p>
+<p id="empty" hidden>هیچ یارییەک نەدۆزرایەوە.</p>
+</main>
+<script>
+const data=[
+["ئەکشن","⚔️","#2563eb","PUBG Mobile;Call of Duty Mobile;Free Fire;Brawl Stars;Genshin Impact;Honkai Star Rail;Zenless Zone Zero;Wuthering Waves;Diablo Immortal;Mobile Legends;Wild Rift;Honor of Kings;Pokemon Unite;Arena of Valor;Standoff 2;Critical Ops;Modern Combat 5;Shadowgun Legends;Dead Trigger 2;Into the Dead 2;Dead Cells;Hollow Knight;Terraria;Soul Knight;Archero;Survivor.io;Vampire Survivors;Shadow Fight 2;Shadow Fight 3;Shadow Fight 4 Arena;Injustice 2;Mortal Kombat;Marvel Contest of Champions;Marvel Future Fight;Street Fighter Duel;Tekken;Brawlhalla;Stumble Guys;Among Us;Metal Slug Awakening;Sniper 3D;Hitman Sniper;Blood Strike;Farlight 84;Delta Force;Arena Breakout;War Robots;World of Tanks Blitz;War Thunder Mobile;World of Warships Blitz;Warplanes;Sky Force Reloaded;1945 Air Force;Galaxy Attack Alien Shooter;Phoenix 2;Geometry Dash;Alto's Odyssey;Subway Surfers;Temple Run 2;Minion Rush;Sonic Dash;Crossy Road;Jetpack Joyride;Vector;Rayman Adventures;Limbo;Inside Playdead;Oddmar;Grimvalor;Pascal's Wager;Implosion;Evoland 2;Swordigo;Stickman Legends;Zombie Tsunami;Plants vs Zombies 2;Dead by Daylight Mobile;Warframe;LifeAfter;Undawn"],
+["پێشبڕکێ","🏎️","#7b2ff7","Asphalt Legends Unite;Real Racing 3;Need for Speed No Limits;Mario Kart Tour;CSR Racing 2;Hill Climb Racing;Hill Climb Racing 2;Traffic Rider;Traffic Racer;Road Rash Bike;Beach Buggy Racing;Beach Buggy Racing 2;GRID Autosport;F1 Mobile Racing;Rush Rally 3;Rush Rally Origins;Horizon Chase;KartRider Rush Plus;Angry Birds Go;Car Parking Multiplayer;CarX Drift Racing 2;CarX Street;CarX Highway Racing;Drift Max Pro;Drift Legends;Torque Drift;Nitro Nation;Extreme Car Driving Simulator;Truck Simulator Ultimate;Euro Truck Evolution;Bus Simulator Indonesia;Bus Simulator Ultimate;Moto GP Racing;Real Moto 2;Bike Race;Trials Frontier;Mad Skills Motocross 3;Rebel Racing;Race Master 3D;Road to Valor;SBK Official Mobile Game;Riptide GP Renegade;Hydro Thunder;Ridge Racer;Data Wing;Thumb Drift;Pako Forever;Smash Cops;Reckless Racing 3;Table Top Racing;Mini Motor Racing;Splash Cars;Gear Club;Assoluto Racing;GT Racing 2;Highway Rider;Moto Rider GO;Drag Racing;No Limit Drag Racing 2;Pixel Car Racer;Dr Driving;Parking Jam 3D;Off the Road;MudRunner Mobile;Offroad Outlaws;Sonic Racing;Disney Speedstorm;Ace Racer;Racing in Car 2;Crash of Cars;Demolition Derby 3;Wreckfest;Earn to Die 2;Road Redemption Mobile;Kart Stars;Rally Fury;Top Drives;Monster Truck Destruction;Turbo League"],
+["ستراتیژی","🏰","#5b3df5","Clash of Clans;Clash Royale;Boom Beach;Rise of Kingdoms;Lords Mobile;State of Survival;Whiteout Survival;Last War Survival;Evony;Game of War;Mobile Strike;Call of Dragons;Infinity Kingdom;Age of Origins;The Ants Underground Kingdom;Top War;Puzzles and Survival;Art of War Legions;Stick War Legacy;Plague Inc;Bad North;Kingdom Rush;Kingdom Rush Frontiers;Kingdom Rush Origins;Kingdom Rush Vengeance;Bloons TD 6;Bloons TD Battles 2;Plants vs Zombies;Random Dice;Rush Royale;Teamfight Tactics;Auto Chess;Magic Chess;Hearthstone;Marvel Snap;Yu-Gi-Oh Master Duel;Yu-Gi-Oh Duel Links;Pokemon TCG Pocket;Legends of Runeterra;Shadowverse;Gwent;Slay the Spire;Night of the Full Moon;Polytopia;Civilization VI;XCOM 2 Collection;Northgard;Company of Heroes;Rome Total War;Mindustry;Rusted Warfare;Iron Marines;Dungeon Warfare 2;Anomaly 2;Fieldrunners 2;Castle Crush;War and Order;Empires and Puzzles;Forge of Empires;Elvenar;DomiNations;March of Empires;Fire Emblem Heroes;AFK Arena;AFK Journey;Raid Shadow Legends;Summoners War;Idle Heroes;Watcher of Realms;Arknights;Fallout Shelter;This War of Mine;Frostpunk Beyond the Ice;They Are Billions;SimCity BuildIt;Pocket City 2;TheoTown;Hay Day;Township;Chess.com"],
+["مەتەڵ","🧩","#0891b2","Candy Crush Saga;Candy Crush Soda Saga;Candy Crush Friends;Royal Match;Toon Blast;Toy Blast;Homescapes;Gardenscapes;Fishdom;Matchington Mansion;Lily's Garden;June's Journey;Monument Valley;Monument Valley 2;Monument Valley 3;The Room;The Room Two;The Room Three;The Room Old Sins;Cut the Rope;Cut the Rope 2;Where's My Water;Angry Birds 2;Angry Birds Friends;Threes;2048;Sudoku.com;Wordscapes;Word Cookies;Wordle NYT Games;4 Pics 1 Word;Brain Test;Brain Out;Happy Glass;Flow Free;Unblock Me;Block Blast;Woodoku;1010;Tetris;Puyo Puyo Puzzle Pop;Bejeweled Blitz;Zuma Revenge;Bubble Witch 3 Saga;Bubble Shooter;Two Dots;Dots and Co;Merge Mansion;Merge Dragons;Triple Match 3D;Zen Match;Tile Master;Mahjong City Tours;Water Sort Puzzle;Screw Jam;Hexa Sort;Mekorama;Lara Croft GO;Hitman GO;Deus Ex GO;Machinarium;Samorost 3;Botanicula;Gorogoa;Baba Is You;Mini Metro;Mini Motorways;The Past Within;Cube Escape Paradox;Rusty Lake Hotel;Rusty Lake Roots;Tiny Room Stories;Doors and Rooms;100 Doors;Escape Game 50 Rooms;Cryptogram;Nonogram.com;Kakuro;Minesweeper;Professor Layton;Threes Freeplay;I Love Hue;Infinity Loop;Pipe Out"],
+["وەرزش","⚽","#8e44ec","eFootball;EA SPORTS FC Mobile;Dream League Soccer;Score Hero;Score Match;Top Eleven;Football Manager Mobile;Soccer Stars;Head Ball 2;Mini Football;Retro Goal;New Star Soccer;Flick Kick Football;Football Strike;Total Football;Vive le Football;NBA 2K Mobile;NBA Live Mobile;NBA Jam;Basketball Stars;Dunk Shot;Head Basketball;Street Dunk;Madden NFL Mobile;Retro Bowl;MLB 9 Innings;MLB Tap Sports Baseball;Baseball Superstars;Real Cricket 24;World Cricket Championship 3;Stick Cricket;8 Ball Pool;Snooker Stars;Pool Billiards Pro;Tennis Clash;Badminton League;Badminton Clash;Table Tennis Touch;Ping Pong Fury;Volleyball Arena;The Spike Volleyball;Golf Clash;Golf Battle;Golf Rival;PGA Tour Golf Shootout;WGT Golf;Mini Golf King;Bowling Crew;My Bowling 3D;Darts of Fury;Darts Club;Archery King;Archery Clash;Carrom Pool;Air Hockey Challenge;Hockey All Stars;Real Boxing 2;Boxing Star;Punch Hero;WWE SuperCard;WWE Champions;WWE Mayhem;UFC Mobile 2;Skate City;True Skate;Touchgrind Skate 2;Touchgrind BMX 2;Flip Skater;Snowboard Party;Ski Safari;Alto's Adventure;The Sandbox Olympics;Athletics Mania;Fishing Clash;Fishing Planet;Ace Fishing;Hunting Clash;Horse Racing Rival Stars;Cycling Fever;Chess Clash of Kings"],
+["خۆش و ئارام","🎮","#c026d3","Minecraft;Roblox;Pokemon GO;Monopoly GO;Coin Master;Stardew Valley;Sky Children of the Light;The Sims Mobile;The Sims FreePlay;Toca Boca World;Avakin Life;Gacha Life 2;My Talking Tom;My Talking Angela;Pou;Tamagotchi Adventure;Neko
